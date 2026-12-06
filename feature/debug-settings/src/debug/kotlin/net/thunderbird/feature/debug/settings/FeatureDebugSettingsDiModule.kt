@@ -4,6 +4,8 @@ import net.thunderbird.feature.debug.settings.navigation.DefaultSecretDebugSetti
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsNavigation
 import net.thunderbird.feature.debug.settings.ui.featureflag.DebugFeatureFlagSectionViewModel
 import net.thunderbird.feature.debug.settings.ui.notification.DebugNotificationSectionViewModel
+import net.thunderbird.feature.debug.settings.ui.syncwakeup.DebugSyncWakeupSectionViewModel
+import net.thunderbird.feature.syncwakeup.api.SyncWakeupRegistration
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -22,6 +24,11 @@ val featureDebugSettingsDiModule = module {
         DebugFeatureFlagSectionViewModel(
             bundleDefaults = get(),
             runtimeProvider = get(),
+        )
+    }
+    viewModel {
+        DebugSyncWakeupSectionViewModel(
+            registration = getOrNull<SyncWakeupRegistration>(),
         )
     }
 }

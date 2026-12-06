@@ -330,3 +330,8 @@ check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_21)) {
 }
 include(":feature:changelog:internal")
 include(":feature:funding:common")
+
+include(
+    ":feature:sync-wakeup:api",
+    ":feature:sync-wakeup:unifiedpush",
+)

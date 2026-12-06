@@ -14,12 +14,14 @@ import net.thunderbird.android.widget.provider.UnreadWidgetProvider
 import net.thunderbird.android.widget.widgetDiModule
 import net.thunderbird.app.common.appCommonDiModule
 import net.thunderbird.core.common.oauth.OAuthConfigurationFactory
+import net.thunderbird.feature.syncwakeup.featureSyncWakeupDiModule
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val thunderbirdDiModule = module {
     includes(featureFlagDiModule)
     includes(appCommonDiModule)
+    includes(featureSyncWakeupDiModule)
 
     includes(widgetDiModule)
     includes(featureDiModule)

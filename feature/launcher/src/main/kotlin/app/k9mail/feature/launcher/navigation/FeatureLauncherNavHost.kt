@@ -143,6 +143,7 @@ fun FeatureLauncherNavHost(
                 when (route.tab) {
                     SecretDebugSettingsRoute.Tab.Notification -> onBack()
                     SecretDebugSettingsRoute.Tab.FeatureFlag -> messageListLauncher.launch(accountUuid = null)
+                    SecretDebugSettingsRoute.Tab.SyncWakeup -> onBack()
                 }
             },
         )

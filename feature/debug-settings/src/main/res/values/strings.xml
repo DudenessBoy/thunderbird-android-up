@@ -25,4 +25,17 @@
     <string name="debug_settings_feature_flag_modified_indicator">"* "</string>
     <string name="debug_settings_feature_flag_overridden">"overridden; "</string>
     <string name="debug_settings_feature_flag_default_value">default value: %1$b</string>
+    <string name="debug_settings_sync_wakeup_title">Sync wake-up</string>
+    <string name="debug_settings_sync_wakeup_unavailable">Sync wake-up is not available in this app build.</string>
+    <string name="debug_settings_sync_wakeup_description">UnifiedPush can wake the app to fetch mail for one account. A distributor such as ntfy must be installed and running. The endpoint is a capability URL, so treat it as a secret.</string>
+    <string name="debug_settings_sync_wakeup_status_enabled">Status: enabled</string>
+    <string name="debug_settings_sync_wakeup_status_disabled">Status: disabled</string>
+    <string name="debug_settings_sync_wakeup_enable">Enable</string>
+    <string name="debug_settings_sync_wakeup_disable">Disable</string>
+    <string name="debug_settings_sync_wakeup_refresh">Refresh</string>
+    <string name="debug_settings_sync_wakeup_endpoint">Endpoint</string>
+    <string name="debug_settings_sync_wakeup_endpoint_missing">No endpoint yet. Enable sync wake-up and make sure a UnifiedPush distributor is installed and running.</string>
+    <string name="debug_settings_sync_wakeup_endpoint_hint">Send the account email address as the push message payload. Debug builds accept unencrypted messages; release builds require payload encryption.</string>
+    <string name="debug_settings_sync_wakeup_copy_endpoint">Copy endpoint</string>
+    <string name="debug_settings_sync_wakeup_endpoint_copied">Endpoint copied</string>
 </resources>

@@ -17,6 +17,7 @@ dependencies {
     implementation(projects.feature.account.api)
     implementation(projects.feature.account.profile.api)
     implementation(projects.feature.notification.api)
+    implementation(projects.feature.syncWakeup.api)
     implementation(projects.core.android.common)
 }
 

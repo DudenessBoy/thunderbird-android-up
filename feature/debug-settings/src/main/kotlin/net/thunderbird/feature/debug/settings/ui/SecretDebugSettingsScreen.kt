@@ -22,6 +22,7 @@ import net.thunderbird.feature.debug.settings.R
 import net.thunderbird.feature.debug.settings.navigation.SecretDebugSettingsRoute
 import net.thunderbird.feature.debug.settings.ui.featureflag.DebugFeatureFlagSection
 import net.thunderbird.feature.debug.settings.ui.notification.DebugNotificationSection
+import net.thunderbird.feature.debug.settings.ui.syncwakeup.DebugSyncWakeupSection
 import net.thunderbird.feature.notification.api.ui.InAppNotificationScaffold
 
 @Composable
@@ -66,10 +67,7 @@ fun SecretDebugSettingsScreen(
             ) { route ->
                 when (route) {
                     SecretDebugSettingsRoute.Tab.Notification -> DebugNotificationSection(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .verticalScroll(state = rememberScrollState())
-                            .padding(BoltTheme.spacings.double),
+                        modifier = rememberScrollableSectionModifier(),
                     )
 
                     SecretDebugSettingsRoute.Tab.FeatureFlag -> DebugFeatureFlagSection(
@@ -82,8 +80,21 @@ fun SecretDebugSettingsScreen(
                         onStayClick = { showUnsavedChangesDialog = false },
                         modifier = Modifier.fillMaxSize(),
                     )
+
+                    SecretDebugSettingsRoute.Tab.SyncWakeup -> DebugSyncWakeupSection(
+                        modifier = rememberScrollableSectionModifier(),
+                    )
                 }
             }
         }
     }
+}
+
+@Composable
+private fun rememberScrollableSectionModifier(): Modifier {
+    val scrollState = rememberScrollState()
+    return Modifier
+        .fillMaxSize()
+        .verticalScroll(state = scrollState)
+        .padding(BoltTheme.spacings.double)
 }
