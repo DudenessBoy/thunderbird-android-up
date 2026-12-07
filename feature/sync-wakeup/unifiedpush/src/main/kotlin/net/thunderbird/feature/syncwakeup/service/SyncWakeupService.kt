@@ -44,9 +44,9 @@ class SyncWakeupService : PushService(), KoinComponent {
         //     return
         // }
 
-        if (!message.decrypted) {
-            logger.warn(TAG) { "Accepting an unencrypted wake-up message in a debuggable build" }
-        }
+        // if (!message.decrypted) {
+        //     logger.warn(TAG) { "Accepting an unencrypted wake-up message in a debuggable build" }
+        // }
 
         when (val result = payloadParser.parse(message.content)) {
             is WakeupPayloadResult.Invalid -> {
