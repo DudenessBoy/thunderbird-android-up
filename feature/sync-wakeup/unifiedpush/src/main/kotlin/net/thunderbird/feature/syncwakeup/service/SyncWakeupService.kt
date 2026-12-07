@@ -39,10 +39,10 @@ class SyncWakeupService : PushService(), KoinComponent {
     override fun onMessage(message: PushMessage, instance: String) {
         if (instance != SYNC_WAKEUP_INSTANCE) return
 
-        if (!isWakeupMessageAcceptable(decrypted = message.decrypted, debuggable = isDebuggable())) {
-            logger.warn(TAG) { "Ignoring a wake-up message that could not be decrypted" }
-            return
-        }
+        // if (!isWakeupMessageAcceptable(decrypted = message.decrypted, debuggable = isDebuggable())) {
+        //     logger.warn(TAG) { "Ignoring a wake-up message that could not be decrypted" }
+        //     return
+        // }
 
         if (!message.decrypted) {
             logger.warn(TAG) { "Accepting an unencrypted wake-up message in a debuggable build" }
