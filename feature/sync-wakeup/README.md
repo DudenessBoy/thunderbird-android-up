@@ -10,7 +10,7 @@ The feature is wired into `app-thunderbird` only. `app-k9mail` is not affected.
   `WakeupPayloadParser`, `SyncWakeupScheduler`). Adding a second transport (for example WebPush or an SSE connection)
   only requires new implementations of these interfaces.
 - `unifiedpush` – the UnifiedPush implementation: `PushService`, payload parsing, account lookup, WorkManager sync,
-  endpoint storage, registration, and the Koin module.
+  endpoint storage, registration, the Koin module, and the production settings screen.
 
 ## Flow
 
@@ -58,6 +58,12 @@ after startup (for example when the settings screen opens) but is not required o
 the registration across process restarts, app updates, and reboots. It never selects a distributor and never re-enables
 a feature the user turned off.
 
+### Production entry
+
+In `app-thunderbird`, *Settings → General settings → UnifiedPush → Sync wake-up* opens the production settings screen.
+It can enable or disable the registration and shows or copies the current endpoint. The entry is provided by the
+`unifiedpush` module, so it is not shown in apps that do not include that module (for example `app-k9mail`).
+
 ### Debug entry
 
 Debug builds of `app-thunderbird` expose a **Sync wake-up** tab in the secret debug screen
@@ -72,10 +78,6 @@ current endpoint. This screen is only wired up in debug builds and is not part o
 
 The endpoint is a capability URL: never log it and never send it to third parties.
 
-**Payload encryption is not implemented yet.** In debug builds, the app accepts unencrypted messages so the endpoint can
-be tested with a plain POST body. Release builds still reject messages they cannot decrypt. Never rely on the debug
-fallback for production: the address is visible to the distributor and anyone who knows the endpoint can trigger a sync.
-
 ## Privacy and security
 
 - No message content, credentials, or addresses are written to logs.
@@ -85,6 +87,5 @@ fallback for production: the address is visible to the distributor and anyone wh
 
 ## Limitations
 
-- The production settings UI is not included yet; the secret debug screen is the only entry point.
 - The in-memory de-duplication window resets when the process dies.
 - The address-based payload should be replaced by opaque tokens before this is shipped.

@@ -11,7 +11,9 @@ import net.thunderbird.feature.syncwakeup.domain.LegacyAccountAddressResolver
 import net.thunderbird.feature.syncwakeup.domain.LegacyAccountSyncTrigger
 import net.thunderbird.feature.syncwakeup.domain.WorkManagerSyncWakeupScheduler
 import net.thunderbird.feature.syncwakeup.registration.DefaultSyncWakeupRegistration
+import net.thunderbird.feature.syncwakeup.ui.SyncWakeupSettingsViewModel
 import org.koin.android.ext.koin.androidApplication
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val featureSyncWakeupDiModule = module {
@@ -43,5 +45,8 @@ val featureSyncWakeupDiModule = module {
             store = get(),
             logger = get(),
         )
+    }
+    viewModel {
+        SyncWakeupSettingsViewModel(registration = get())
     }
 }

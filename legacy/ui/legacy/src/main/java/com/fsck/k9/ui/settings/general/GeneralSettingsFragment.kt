@@ -1,6 +1,7 @@
 package com.fsck.k9.ui.settings.general
 
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuInflater
@@ -30,6 +31,7 @@ import java.util.Locale
 import net.thunderbird.core.android.common.lifecycle.observe
 import net.thunderbird.core.featureflag.FeatureFlagProvider
 import net.thunderbird.core.featureflag.keys.GeneratedFeatureFlagKey
+import net.thunderbird.feature.syncwakeup.api.ACTION_OPEN_SYNC_WAKEUP_SETTINGS
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -95,6 +97,8 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
                 )
                 true
             }
+
+        configureUnifiedPushSettings()
 
         val listener = Preference.OnPreferenceChangeListener { _, newValue ->
             if (!(newValue as Boolean)) {
@@ -183,6 +187,27 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
         )
     }
 
+    private fun configureUnifiedPushSettings() {
+        val unifiedPushPreferences = findPreference<Preference>(PREFERENCE_UNIFIED_PUSH)
+            ?: return
+
+        val settingsIntent = Intent(ACTION_OPEN_SYNC_WAKEUP_SETTINGS)
+        val isAvailable = requireContext().packageManager.queryIntentActivities(
+            settingsIntent,
+            PackageManager.MATCH_DEFAULT_ONLY,
+        ).any { it.activityInfo.packageName == requireContext().packageName }
+        if (!isAvailable) {
+            preferenceScreen.removePreference(unifiedPushPreferences)
+            return
+        }
+
+        findPreference<Preference>(PREFERENCE_SYNC_WAKEUP_SETTINGS)?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                startActivity(settingsIntent)
+                true
+            }
+    }
+
     private fun initializeDataCollection() {
         if (!telemetryManager.isTelemetryFeatureIncluded()) {
             findPreference<Preference>(PREFERENCE_DATA_COLLECTION)?.remove()
@@ -238,6 +263,8 @@ class GeneralSettingsFragment : PreferenceFragmentCompat() {
     companion object {
         private const val PREFERENCE_SCREEN_DEBUGGING = "debug_preferences"
         private const val PREFERENCE_DATA_COLLECTION = "data_collection"
+        private const val PREFERENCE_UNIFIED_PUSH = "unified_push_preferences"
+        private const val PREFERENCE_SYNC_WAKEUP_SETTINGS = "unified_push_settings"
         const val DEFAULT_SYNC_FILENAME = "thunderbird-sync-logs"
 
         fun create(rootKey: String? = null) = GeneralSettingsFragment().withArguments {

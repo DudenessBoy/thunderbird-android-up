@@ -577,6 +577,21 @@
     </PreferenceScreen>
 
     <PreferenceScreen
+        android:icon="@drawable/ic_sync"
+        android:key="unified_push_preferences"
+        android:title="@string/unified_push_preferences"
+        search:ignore="true"
+        >
+
+        <Preference
+            android:key="unified_push_settings"
+            android:title="@string/unified_push_settings_title"
+            android:summary="@string/unified_push_settings_summary"
+            />
+
+    </PreferenceScreen>
+
+    <PreferenceScreen
         android:icon="@drawable/ic_bug_report"
         android:key="debug_preferences"
         android:title="@string/debug_preferences"

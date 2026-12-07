@@ -1,5 +1,5 @@
 plugins {
-    id(ThunderbirdPlugins.Library.android)
+    id(ThunderbirdPlugins.Library.androidCompose)
 }
 
 android {
@@ -15,8 +15,12 @@ dependencies {
     implementation(projects.feature.account.api)
     implementation(projects.feature.mail.account.api)
     implementation(projects.core.android.account)
+    implementation(projects.core.ui.contract)
+    implementation(projects.core.ui.theme.api)
     implementation(projects.legacy.message)
+    implementation(projects.legacy.ui.base)
 
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.work.runtime)
     implementation(libs.unifiedpush.connector)
 

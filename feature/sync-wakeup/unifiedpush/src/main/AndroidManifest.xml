@@ -13,6 +13,19 @@
 
         </service>
 
+        <activity
+            android:name=".ui.SyncWakeupSettingsActivity"
+            android:exported="false"
+            android:label="@string/sync_wakeup_settings_title">
+
+            <intent-filter>
+                <!-- Keep in sync with ACTION_OPEN_SYNC_WAKEUP_SETTINGS. -->
+                <action android:name="net.thunderbird.feature.syncwakeup.action.OPEN_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+        </activity>
+
     </application>
 
 </manifest>

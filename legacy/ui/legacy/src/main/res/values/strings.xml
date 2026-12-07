@@ -692,6 +692,9 @@
     <string name="messagelist_preferences">Message lists</string>
     <string name="messageview_preferences">Messages</string>
     <string name="remote_feature_flag_preferences">Remote Feature Flags</string>
+    <string name="unified_push_preferences">UnifiedPush</string>
+    <string name="unified_push_settings_title">Sync wake-up</string>
+    <string name="unified_push_settings_summary">Wake the app to fetch mail for one account</string>
     <string name="settings_theme_label">Theme</string>
     <string name="settings_message_theme_label">Message view theme</string>
     <string name="settings_compose_theme_label">Composer theme</string>
